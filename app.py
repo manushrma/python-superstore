@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from datetime import datetime, timedelta
+import extra_streamlit_components as stx
 
 # ==========================================
 # 1. PAGE SETUP & CUSTOM CSS
@@ -27,10 +29,18 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. LOGIN SYSTEM
+# 2. LOGIN SYSTEM (With Cookies for Persistence)
 # ==========================================
+# Initialize Cookie Manager
+cookie_manager = stx.CookieManager()
+
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
+
+# Check if cookie exists on page load
+cookie_val = cookie_manager.get(cookie="superstore_login")
+if cookie_val == "true":
+    st.session_state.logged_in = True
 
 def login_page():
     st.markdown("<h1 style='text-align: center; margin-top: 50px;'>🔐 Admin Login</h1>", unsafe_allow_html=True)
@@ -46,6 +56,8 @@ def login_page():
             if submit:
                 if username == "admin" and password == "admin123":
                     st.session_state.logged_in = True
+                    # Set cookie for 1 day
+                    cookie_manager.set("superstore_login", "true", expires_at=datetime.now() + timedelta(days=1))
                     st.success("Login Successful!")
                     st.rerun()
                 else:
@@ -83,6 +95,8 @@ with st.sidebar:
     
     if st.button("Logout", use_container_width=True):
         st.session_state.logged_in = False
+        # Delete cookie on logout
+        cookie_manager.delete("superstore_login")
         st.rerun()
         
     st.divider()
@@ -187,7 +201,7 @@ chart_col1, chart_col2 = st.columns(2)
 
 with chart_col1:
     category_sales = filtered_df.groupby("Category")["Converted_Sales"].sum().reset_index()
-    fig1, ax1 = plt.subplots(figsize=(8, 4)) # Height thodi kam ki hai taaki scroll accha lage
+    fig1, ax1 = plt.subplots(figsize=(8, 4))
     sns.barplot(data=category_sales, x="Category", y="Converted_Sales", ax=ax1, palette="Blues_d")
     ax1.set_title("Total Sales by Category")
     ax1.set_ylabel(f"Total Sales ({currency_symbol})")
@@ -216,7 +230,7 @@ if "Order Date" in filtered_df.columns:
     monthly_df["Month_Year"] = monthly_df["Order Date"].dt.to_period("M").astype(str)
     monthly_sales = monthly_df.groupby("Month_Year")["Converted_Sales"].sum().reset_index()
 
-    fig3, ax3 = plt.subplots(figsize=(14, 4)) # Width badha di hai taaki trend clear dikhe
+    fig3, ax3 = plt.subplots(figsize=(14, 4))
     ax3.fill_between(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="skyblue", alpha=0.4)
     ax3.plot(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="blue", marker="o", linestyle="-")
     ax3.set_title("Monthly Sales Trend")
