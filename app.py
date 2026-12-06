@@ -2,8 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from datetime import datetime, timedelta
-import extra_streamlit_components as stx
+import time
 
 # ==========================================
 # 1. PAGE SETUP & CUSTOM CSS
@@ -29,18 +28,26 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. LOGIN SYSTEM (With Cookies for Persistence)
+# 2. LOGIN & SESSION PERSISTENCE
 # ==========================================
-# Initialize Cookie Manager
-cookie_manager = stx.CookieManager()
+INACTIVITY_TIMEOUT = 600  # 10 minutes in seconds
 
+# Check if session exists in URL (Query Params)
 if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
+    if st.query_params.get("auth") == "true":
+        st.session_state.logged_in = True
+    else:
+        st.session_state.logged_in = False
 
-# Check if cookie exists on page load
-cookie_val = cookie_manager.get(cookie="superstore_login")
-if cookie_val == "true":
-    st.session_state.logged_in = True
+# Initialize last activity time
+if "last_activity" not in st.session_state:
+    st.session_state.last_activity = time.time()
+
+def perform_logout():
+    st.session_state.logged_in = False
+    if "auth" in st.query_params:
+        del st.query_params["auth"]
+    st.rerun()
 
 def login_page():
     st.markdown("<h1 style='text-align: center; margin-top: 50px;'>🔐 Admin Login</h1>", unsafe_allow_html=True)
@@ -56,8 +63,8 @@ def login_page():
             if submit:
                 if username == "admin" and password == "admin123":
                     st.session_state.logged_in = True
-                    # Set cookie for 1 day
-                    cookie_manager.set("superstore_login", "true", expires_at=datetime.now() + timedelta(days=1))
+                    st.session_state.last_activity = time.time()
+                    st.query_params["auth"] = "true" # Set URL param for persistence
                     st.success("Login Successful!")
                     st.rerun()
                 else:
@@ -71,7 +78,21 @@ if not st.session_state.logged_in:
     st.stop()
 
 # ==========================================
-# 3. DATA LOADING
+# 3. INACTIVITY CHECKER (Background Timer)
+# ==========================================
+@st.fragment(run_every="30s")
+def check_inactivity():
+    # Agar 10 minute (600 sec) se zyada time ho gaya hai bina activity ke
+    if time.time() - st.session_state.last_activity > INACTIVITY_TIMEOUT:
+        st.warning("Session expired due to inactivity. Please login again.")
+        perform_logout()
+
+# Update last activity time on every rerun (user interaction)
+st.session_state.last_activity = time.time()
+check_inactivity()
+
+# ==========================================
+# 4. DATA LOADING
 # ==========================================
 @st.cache_data
 def load_data():
@@ -87,17 +108,14 @@ except FileNotFoundError:
     st.stop()
 
 # ==========================================
-# 4. SIDEBAR (Filters + Currency)
+# 5. SIDEBAR (Filters + Currency)
 # ==========================================
 with st.sidebar:
     st.image("https://cdn-icons-png.flaticon.com/512/2830/2830305.png", width=80)
     st.title("Superstore App")
     
     if st.button("Logout", use_container_width=True):
-        st.session_state.logged_in = False
-        # Delete cookie on logout
-        cookie_manager.delete("superstore_login")
-        st.rerun()
+        perform_logout()
         
     st.divider()
     
@@ -158,7 +176,7 @@ with st.sidebar:
     st.caption("👩‍💻 Developed by **Meena Sharma**")
 
 # ==========================================
-# 5. DATA FILTERING
+# 6. DATA FILTERING
 # ==========================================
 filtered_df = df[
     (df["Region"].isin(region_filter)) & 
@@ -169,7 +187,7 @@ filtered_df = df[
 ].copy()
 
 # ==========================================
-# 6. MAIN DASHBOARD
+# 7. MAIN DASHBOARD
 # ==========================================
 st.title("🛒 Superstore Sales Analysis")
 st.markdown("##### *A Data Analytics Project Developed by Meena Sharma*")
@@ -192,7 +210,7 @@ col4.metric("Unique States", f"{unique_states}")
 st.divider()
 
 # ==========================================
-# 7. ALL SECTIONS SHOWN DIRECTLY (No Tabs)
+# 8. ALL SECTIONS SHOWN DIRECTLY
 # ==========================================
 
 # --- SECTION A: Basic Visualizations ---
