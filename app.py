@@ -16,11 +16,13 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 /* ===== GLOBAL ===== */
 .stApp {
     background: #f5f7fc;
     color: #1e293b;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif !important;
 }
 
 #MainMenu, footer, header {
@@ -111,10 +113,17 @@ st.markdown("""
     background: #eeedff !important;
     border: 1px solid #dcd9ff !important;
     border-radius: 6px !important;
+    color: #4338ca !important;
 }
 
-[data-testid="stSidebar"] [data-baseweb="tag"] span {
+[data-testid="stSidebar"] [data-baseweb="tag"] span,
+[data-testid="stSidebar"] [data-baseweb="tag"] div {
     color: #4338ca !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    fill: #4338ca !important;
 }
 
 /* Slider */
