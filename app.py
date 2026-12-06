@@ -7,7 +7,7 @@ import seaborn as sns
 # 1. PAGE SETUP & CUSTOM CSS
 # ==========================================
 st.set_page_config(
-    page_title="Meena's Superstore Dashboard", # --- ADDED NAME HERE ---
+    page_title="Meena's Superstore Dashboard",
     page_icon="🛒",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -51,7 +51,6 @@ def login_page():
                 else:
                     st.error("Invalid Username or Password")
         
-        # --- ADDED NAME HERE (Login Page Footer) ---
         st.markdown("<br><hr>", unsafe_allow_html=True)
         st.markdown("<p style='text-align: center; font-size: 14px; color: gray;'>Developed with ❤️ by <b>Meena Sharma</b></p>", unsafe_allow_html=True)
 
@@ -88,7 +87,6 @@ with st.sidebar:
         
     st.divider()
     
-    # --- CURRENCY SELECTOR ---
     st.subheader("💱 Currency Settings")
     currency_option = st.selectbox("Select Currency", ["USD ($)", "INR (₹)", "EUR (€)"])
     
@@ -101,7 +99,6 @@ with st.sidebar:
     conversion_rate = exchange_rates[currency_option]["rate"]
     currency_symbol = exchange_rates[currency_option]["symbol"]
     
-    # Apply conversion to the entire dataset FIRST so the slider can use it
     df["Converted_Sales"] = df["Sales"] * conversion_rate
     
     st.divider()
@@ -143,7 +140,6 @@ with st.sidebar:
         step=step_size
     )
 
-    # --- ADDED NAME HERE (Sidebar Footer) ---
     st.divider()
     st.caption("👩‍💻 Developed by **Meena Sharma**")
 
@@ -162,8 +158,6 @@ filtered_df = df[
 # 6. MAIN DASHBOARD
 # ==========================================
 st.title("🛒 Superstore Sales Analysis")
-
-# --- ADDED NAME HERE (Main Header) ---
 st.markdown("##### *A Data Analytics Project Developed by Meena Sharma*")
 st.markdown("Analyze your retail data with interactive filters and charts.")
 
@@ -183,56 +177,62 @@ col4.metric("Unique States", f"{unique_states}")
 
 st.divider()
 
-# --- Tabs ---
-tab1, tab2, tab3 = st.tabs(["📈 Visualizations", "📅 Trend Analysis", "📋 Raw Data"])
+# ==========================================
+# 7. ALL SECTIONS SHOWN DIRECTLY (No Tabs)
+# ==========================================
 
-with tab1:
-    chart_col1, chart_col2 = st.columns(2)
+# --- SECTION A: Basic Visualizations ---
+st.subheader("📈 Sales Visualizations")
+chart_col1, chart_col2 = st.columns(2)
 
-    with chart_col1:
-        category_sales = filtered_df.groupby("Category")["Converted_Sales"].sum().reset_index()
-        fig1, ax1 = plt.subplots(figsize=(8, 5))
-        sns.barplot(data=category_sales, x="Category", y="Converted_Sales", ax=ax1, palette="Blues_d")
-        ax1.set_title("Total Sales by Category")
-        ax1.set_ylabel(f"Total Sales ({currency_symbol})")
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        st.pyplot(fig1)
-        plt.close(fig1)
+with chart_col1:
+    category_sales = filtered_df.groupby("Category")["Converted_Sales"].sum().reset_index()
+    fig1, ax1 = plt.subplots(figsize=(8, 4)) # Height thodi kam ki hai taaki scroll accha lage
+    sns.barplot(data=category_sales, x="Category", y="Converted_Sales", ax=ax1, palette="Blues_d")
+    ax1.set_title("Total Sales by Category")
+    ax1.set_ylabel(f"Total Sales ({currency_symbol})")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    st.pyplot(fig1)
+    plt.close(fig1)
 
-    with chart_col2:
-        region_sales = filtered_df.groupby("Region")["Converted_Sales"].sum()
-        fig2, ax2 = plt.subplots(figsize=(8, 5))
-        if not region_sales.empty:
-            ax2.pie(region_sales.values, labels=region_sales.index, autopct="%1.1f%%", startangle=90, colors=sns.color_palette("pastel"))
-        else:
-            ax2.text(0.5, 0.5, "No data available", ha="center", va="center")
-        ax2.set_title("Sales Distribution by Region")
-        st.pyplot(fig2)
-        plt.close(fig2)
-
-with tab2:
-    st.subheader("Monthly Sales Trend")
-    if "Order Date" in filtered_df.columns:
-        monthly_df = filtered_df.dropna(subset=["Order Date"]).copy()
-        monthly_df["Month_Year"] = monthly_df["Order Date"].dt.to_period("M").astype(str)
-        monthly_sales = monthly_df.groupby("Month_Year")["Converted_Sales"].sum().reset_index()
-
-        fig3, ax3 = plt.subplots(figsize=(12, 5))
-        ax3.fill_between(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="skyblue", alpha=0.4)
-        ax3.plot(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="blue", marker="o", linestyle="-")
-        ax3.set_title("Monthly Sales Trend")
-        ax3.set_ylabel(f"Total Sales ({currency_symbol})")
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        st.pyplot(fig3)
-        plt.close(fig3)
+with chart_col2:
+    region_sales = filtered_df.groupby("Region")["Converted_Sales"].sum()
+    fig2, ax2 = plt.subplots(figsize=(8, 4))
+    if not region_sales.empty:
+        ax2.pie(region_sales.values, labels=region_sales.index, autopct="%1.1f%%", startangle=90, colors=sns.color_palette("pastel"))
     else:
-        st.warning("Order Date column is not available.")
+        ax2.text(0.5, 0.5, "No data available", ha="center", va="center")
+    ax2.set_title("Sales Distribution by Region")
+    st.pyplot(fig2)
+    plt.close(fig2)
 
-with tab3:
-    st.subheader("Filtered Raw Data")
-    display_df = filtered_df.copy()
-    display_df = display_df.rename(columns={"Converted_Sales": f"Sales ({currency_symbol})"})
-    display_df = display_df.drop(columns=["Sales"])
-    st.dataframe(display_df, use_container_width=True)
+st.divider()
+
+# --- SECTION B: Trend Analysis ---
+st.subheader("📅 Monthly Sales Trend")
+if "Order Date" in filtered_df.columns:
+    monthly_df = filtered_df.dropna(subset=["Order Date"]).copy()
+    monthly_df["Month_Year"] = monthly_df["Order Date"].dt.to_period("M").astype(str)
+    monthly_sales = monthly_df.groupby("Month_Year")["Converted_Sales"].sum().reset_index()
+
+    fig3, ax3 = plt.subplots(figsize=(14, 4)) # Width badha di hai taaki trend clear dikhe
+    ax3.fill_between(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="skyblue", alpha=0.4)
+    ax3.plot(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="blue", marker="o", linestyle="-")
+    ax3.set_title("Monthly Sales Trend")
+    ax3.set_ylabel(f"Total Sales ({currency_symbol})")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    st.pyplot(fig3)
+    plt.close(fig3)
+else:
+    st.warning("Order Date column is not available.")
+
+st.divider()
+
+# --- SECTION C: Raw Data ---
+st.subheader("📋 Filtered Raw Data")
+display_df = filtered_df.copy()
+display_df = display_df.rename(columns={"Converted_Sales": f"Sales ({currency_symbol})"})
+display_df = display_df.drop(columns=["Sales"])
+st.dataframe(display_df, use_container_width=True)
