@@ -63,7 +63,7 @@ st.markdown("""
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] span {
-    color: #475569;
+    color: white;
 }
 
 /* Brand heading */
