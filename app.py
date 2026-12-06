@@ -15,31 +15,241 @@ st.set_page_config(
 )
 
 st.markdown("""
-    <style>
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
-        header {visibility: hidden;}
-        .stApp { background-color: #f8f9fa; }
-        [data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e0e0e0;
-        }
-    </style>
+<style>
+/* ===== GLOBAL ===== */
+.stApp {
+    background: #f5f7fc;
+    color: #1e293b;
+    font-family: 'Inter', sans-serif;
+}
+
+#MainMenu, footer, header {
+    visibility: hidden;
+}
+
+/* ===== MAIN CONTENT ===== */
+.block-container {
+    padding: 2rem 2.5rem 2rem 2.5rem;
+    max-width: 1600px;
+}
+
+
+/* ===== PREMIUM SIDEBAR ===== */
+
+[data-testid="stSidebar"] {
+    background: #ffffff !important;
+    border-right: 1px solid #e8eaf3;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] * {
+    color: #334155;
+}
+
+/* Sidebar headings */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #172554 !important;
+    font-weight: 750 !important;
+}
+
+/* Sidebar normal text */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: #475569;
+}
+
+/* Brand heading */
+.sidebar-brand {
+    font-size: 23px;
+    font-weight: 800;
+    color: #312e81;
+    letter-spacing: -0.7px;
+}
+
+.sidebar-subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+/* Sidebar buttons */
+[data-testid="stSidebar"] .stButton button {
+    background: #f1f0ff;
+    color: #4f46e5 !important;
+    border: 1px solid #e0e7ff;
+    border-radius: 10px;
+    font-weight: 700;
+    height: 42px;
+}
+
+[data-testid="stSidebar"] .stButton button:hover {
+    background: #4f46e5;
+    color: white !important;
+    border-color: #4f46e5;
+}
+
+/* Input fields */
+[data-testid="stSidebar"] input {
+    border-radius: 9px !important;
+}
+
+/* Dropdown */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+/* Multiselect selected tags */
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background: #eeedff !important;
+    border: 1px solid #dcd9ff !important;
+    border-radius: 6px !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: #4338ca !important;
+}
+
+/* Slider */
+[data-testid="stSidebar"] [data-baseweb="slider"] {
+    padding-top: 10px;
+}
+
+/* Sidebar dividers */
+[data-testid="stSidebar"] hr {
+    border-color: #edf0f6;
+    margin: 20px 0;
+}
+
+/* Section labels */
+.sidebar-section {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin: 10px 0 12px 0;
+}
+
+
+/* ===== HEADINGS ===== */
+h1 {
+    color: #172554 !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
+
+/* ===== METRIC CARDS ===== */
+[data-testid="stMetric"] {
+    background: white;
+    padding: 22px 20px;
+    border-radius: 14px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748b !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #172554 !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+}
+
+/* ===== CHART CONTAINERS ===== */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+/* ===== BUTTONS ===== */
+.stButton > button {
+    border-radius: 9px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    padding: 9px 18px;
+    transition: 0.2s;
+}
+
+.stButton > button:hover {
+    background: #3730a3;
+    color: white;
+    border: none;
+}
+
+/* ===== INPUTS ===== */
+.stTextInput input,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 9px;
+}
+
+/* ===== DATAFRAME ===== */
+[data-testid="stDataFrame"] {
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ===== DIVIDERS ===== */
+hr {
+    border-color: #e2e8f0;
+}
+
+/* ===== CAPTIONS ===== */
+.stCaption {
+    color: #64748b;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 21px !important;
+    }
+}
+</style>
 """, unsafe_allow_html=True)
+
 
 # ==========================================
 # 2. LOGIN & SESSION PERSISTENCE
 # ==========================================
 INACTIVITY_TIMEOUT = 600  # 10 minutes in seconds
 
-# Check if session exists in URL (Query Params)
 if "logged_in" not in st.session_state:
     if st.query_params.get("auth") == "true":
         st.session_state.logged_in = True
     else:
         st.session_state.logged_in = False
 
-# Initialize last activity time
 if "last_activity" not in st.session_state:
     st.session_state.last_activity = time.time()
 
@@ -64,7 +274,7 @@ def login_page():
                 if username == "admin" and password == "admin123":
                     st.session_state.logged_in = True
                     st.session_state.last_activity = time.time()
-                    st.query_params["auth"] = "true" # Set URL param for persistence
+                    st.query_params["auth"] = "true"
                     st.success("Login Successful!")
                     st.rerun()
                 else:
@@ -78,16 +288,14 @@ if not st.session_state.logged_in:
     st.stop()
 
 # ==========================================
-# 3. INACTIVITY CHECKER (Background Timer)
+# 3. INACTIVITY CHECKER
 # ==========================================
 @st.fragment(run_every="30s")
 def check_inactivity():
-    # Agar 10 minute (600 sec) se zyada time ho gaya hai bina activity ke
     if time.time() - st.session_state.last_activity > INACTIVITY_TIMEOUT:
         st.warning("Session expired due to inactivity. Please login again.")
         perform_logout()
 
-# Update last activity time on every rerun (user interaction)
 st.session_state.last_activity = time.time()
 check_inactivity()
 
@@ -108,72 +316,109 @@ except FileNotFoundError:
     st.stop()
 
 # ==========================================
-# 5. SIDEBAR (Filters + Currency)
+# PREMIUM SIDEBAR
 # ==========================================
+
 with st.sidebar:
-    st.image("https://cdn-icons-png.flaticon.com/512/2830/2830305.png", width=80)
-    st.title("Superstore App")
-    
-    if st.button("Logout", use_container_width=True):
+
+    # BRAND HEADER (FIXED INDENTATION)
+    st.markdown("""
+<div style="padding: 8px 0 18px 0; display:flex; align-items:center; gap:12px;">
+    <div style="background:#eeedff; width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:26px;">🛒</div>
+    <div>
+        <div class="sidebar-brand">Superstore</div>
+        <div class="sidebar-subtitle">SALES ANALYTICS PLATFORM</div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+    # LOGOUT
+    if st.button("↪  Logout", use_container_width=True):
         perform_logout()
-        
+
     st.divider()
-    
-    st.subheader("💱 Currency Settings")
-    currency_option = st.selectbox("Select Currency", ["USD ($)", "INR (₹)", "EUR (€)"])
-    
+
+    # CURRENCY SETTINGS
+    st.markdown('<div class="sidebar-section">💱 CURRENCY SETTINGS</div>', unsafe_allow_html=True)
+
+    currency_option = st.selectbox(
+        "Display Currency",
+        ["USD ($)", "INR (₹)", "EUR (€)"],
+        label_visibility="visible"
+    )
+
     exchange_rates = {
         "USD ($)": {"rate": 1.0, "symbol": "$"},
         "INR (₹)": {"rate": 83.50, "symbol": "₹"},
-        "EUR (€)": {"rate": 0.92, "symbol": "€"} 
+        "EUR (€)": {"rate": 0.92, "symbol": "€"}
     }
-    
+
     conversion_rate = exchange_rates[currency_option]["rate"]
     currency_symbol = exchange_rates[currency_option]["symbol"]
-    
+
     df["Converted_Sales"] = df["Sales"] * conversion_rate
-    
+
     st.divider()
 
-    st.header("Filter Options")
+    # FILTER OPTIONS
+    st.markdown('<div class="sidebar-section">⚙️ DATA FILTERS</div>', unsafe_allow_html=True)
+
     region_filter = st.multiselect(
-        "Select Region:",
-        options=df["Region"].dropna().unique(),
-        default=df["Region"].dropna().unique()
+        "🌍 Region",
+        options=sorted(df["Region"].dropna().unique()),
+        default=sorted(df["Region"].dropna().unique())
     )
 
     category_filter = st.multiselect(
-        "Select Category:",
-        options=df["Category"].dropna().unique(),
-        default=df["Category"].dropna().unique()
+        "📦 Product Category",
+        options=sorted(df["Category"].dropna().unique()),
+        default=sorted(df["Category"].dropna().unique())
     )
 
-    st.subheader("Date Range")
+    st.divider()
+
+    # DATE FILTER
+    st.markdown('<div class="sidebar-section">📅 DATE RANGE</div>', unsafe_allow_html=True)
+
     min_date = df["Order Date"].min()
     max_date = df["Order Date"].max()
+
     date_range = st.slider(
-        "Select Date Range:",
+        "Select Period",
         min_value=min_date.to_pydatetime(),
         max_value=max_date.to_pydatetime(),
         value=(min_date.to_pydatetime(), max_date.to_pydatetime()),
         format="DD/MM/YYYY"
     )
-    
-    st.subheader("Sales Amount")
+
+    st.divider()
+
+    # SALES FILTER
+    st.markdown('<div class="sidebar-section">💰 SALES THRESHOLD</div>', unsafe_allow_html=True)
+
     min_sales = float(df["Converted_Sales"].min())
     max_sales = float(df["Converted_Sales"].max())
+
     step_size = 50.0 * conversion_rate
-    
+
     sales_threshold = st.slider(
-        f"Minimum Sales Amount ({currency_symbol}):", 
+        f"Minimum Sales ({currency_symbol})",
         min_value=min_sales,
         max_value=max_sales,
-        value=min_sales, 
+        value=min_sales,
         step=step_size
     )
 
     st.divider()
-    st.caption("👩‍💻 Developed by **Meena Sharma**")
+
+    # FOOTER (FIXED INDENTATION)
+    st.markdown("""
+<div style="text-align:center; padding:10px 0;">
+    <div style="font-size:12px; color:#94a3b8;">DEVELOPED WITH ❤️ BY</div>
+    <div style="color:#4338ca; font-size:14px; font-weight:800; margin-top:5px;">Meena Sharma</div>
+    <div style="font-size:11px; color:#94a3b8; margin-top:4px;">Python Data Analytics Project</div>
+</div>
+""", unsafe_allow_html=True)
 
 # ==========================================
 # 6. DATA FILTERING
@@ -189,82 +434,128 @@ filtered_df = df[
 # ==========================================
 # 7. MAIN DASHBOARD
 # ==========================================
-st.title("🛒 Superstore Sales Analysis")
-st.markdown("##### *A Data Analytics Project Developed by Meena Sharma*")
-st.markdown("Analyze your retail data with interactive filters and charts.")
 
-# --- KPI Metrics ---
-st.subheader("📊 Key Performance Indicators")
-col1, col2, col3, col4 = st.columns(4)
+header_col1, header_col2 = st.columns([3, 1])
+
+with header_col1:
+    st.markdown("""
+<div style="margin-bottom: 25px;">
+    <p style="color:#6366f1; font-weight:700; font-size:13px; letter-spacing:2px;">ANALYTICS OVERVIEW</p>
+    <h1 style="margin:0; font-size:36px;">🛒 Superstore Dashboard</h1>
+    <p style="color:#64748b; font-size:15px;">Monitor sales performance, customer orders and business growth.</p>
+</div>
+""", unsafe_allow_html=True)
+
+with header_col2:
+    st.markdown("""
+<div style="background:#ecfdf5; color:#059669; padding:10px 15px; border-radius:10px; text-align:center; margin-top:30px; font-weight:600;">● Dashboard Active</div>
+""", unsafe_allow_html=True)
+
+st.divider()
+
+# ==========================================
+# KPI METRICS
+# ==========================================
+st.markdown("### 📊 Business Performance")
 
 total_sales = filtered_df["Converted_Sales"].sum()
 total_orders = filtered_df["Order ID"].nunique() if "Order ID" in filtered_df.columns else len(filtered_df)
 avg_order_value = total_sales / total_orders if total_orders > 0 else 0
 unique_states = filtered_df["State"].nunique()
 
-col1.metric("Total Sales", f"{currency_symbol}{total_sales:,.2f}")
-col2.metric("Total Orders", f"{total_orders:,}")
-col3.metric("Avg Order Value", f"{currency_symbol}{avg_order_value:,.2f}")
-col4.metric("Unique States", f"{unique_states}")
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric(label="💰 Total Revenue", value=f"{currency_symbol}{total_sales:,.2f}")
+
+with col2:
+    st.metric(label="📦 Total Orders", value=f"{total_orders:,}")
+
+with col3:
+    st.metric(label="🛍️ Average Order Value", value=f"{currency_symbol}{avg_order_value:,.2f}")
+
+with col4:
+    st.metric(label="📍 States Covered", value=f"{unique_states:,}")
 
 st.divider()
 
 # ==========================================
-# 8. ALL SECTIONS SHOWN DIRECTLY
+# SALES VISUALIZATIONS
 # ==========================================
+st.markdown("### 📈 Sales Performance Analysis")
 
-# --- SECTION A: Basic Visualizations ---
-st.subheader("📈 Sales Visualizations")
 chart_col1, chart_col2 = st.columns(2)
 
 with chart_col1:
-    category_sales = filtered_df.groupby("Category")["Converted_Sales"].sum().reset_index()
-    fig1, ax1 = plt.subplots(figsize=(8, 4))
-    sns.barplot(data=category_sales, x="Category", y="Converted_Sales", ax=ax1, palette="Blues_d")
-    ax1.set_title("Total Sales by Category")
-    ax1.set_ylabel(f"Total Sales ({currency_symbol})")
-    plt.xticks(rotation=45)
-    plt.tight_layout()
-    st.pyplot(fig1)
-    plt.close(fig1)
+    with st.container(border=True):
+        st.markdown("#### Category-wise Sales")
+        category_sales = filtered_df.groupby("Category")["Converted_Sales"].sum().reset_index()
+        fig1, ax1 = plt.subplots(figsize=(8, 4))
+        sns.barplot(data=category_sales, x="Category", y="Converted_Sales", ax=ax1, hue="Category", palette="Blues_d", legend=False)
+        ax1.set_xlabel("")
+        ax1.set_ylabel(f"Sales ({currency_symbol})")
+        ax1.set_title("Sales by Product Category", fontsize=13)
+        ax1.spines["top"].set_visible(False)
+        ax1.spines["right"].set_visible(False)
+        plt.tight_layout()
+        st.pyplot(fig1, use_container_width=True)
+        plt.close(fig1)
 
 with chart_col2:
-    region_sales = filtered_df.groupby("Region")["Converted_Sales"].sum()
-    fig2, ax2 = plt.subplots(figsize=(8, 4))
-    if not region_sales.empty:
-        ax2.pie(region_sales.values, labels=region_sales.index, autopct="%1.1f%%", startangle=90, colors=sns.color_palette("pastel"))
-    else:
-        ax2.text(0.5, 0.5, "No data available", ha="center", va="center")
-    ax2.set_title("Sales Distribution by Region")
-    st.pyplot(fig2)
-    plt.close(fig2)
+    with st.container(border=True):
+        st.markdown("#### Region-wise Sales")
+        region_sales = filtered_df.groupby("Region")["Converted_Sales"].sum()
+        fig2, ax2 = plt.subplots(figsize=(8, 4))
+        if not region_sales.empty:
+            ax2.pie(region_sales.values, labels=region_sales.index, autopct="%1.1f%%", startangle=90, wedgeprops={"width": 0.45}, pctdistance=0.78)
+        else:
+            ax2.text(0.5, 0.5, "No data available", ha="center", va="center")
+        ax2.set_title("Sales Distribution by Region", fontsize=13)
+        plt.tight_layout()
+        st.pyplot(fig2, use_container_width=True)
+        plt.close(fig2)
 
 st.divider()
 
-# --- SECTION B: Trend Analysis ---
-st.subheader("📅 Monthly Sales Trend")
-if "Order Date" in filtered_df.columns:
+# ==========================================
+# MONTHLY SALES TREND
+# ==========================================
+st.markdown("### 📅 Monthly Revenue Trend")
+
+with st.container(border=True):
     monthly_df = filtered_df.dropna(subset=["Order Date"]).copy()
     monthly_df["Month_Year"] = monthly_df["Order Date"].dt.to_period("M").astype(str)
     monthly_sales = monthly_df.groupby("Month_Year")["Converted_Sales"].sum().reset_index()
 
     fig3, ax3 = plt.subplots(figsize=(14, 4))
-    ax3.fill_between(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="skyblue", alpha=0.4)
-    ax3.plot(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="blue", marker="o", linestyle="-")
-    ax3.set_title("Monthly Sales Trend")
-    ax3.set_ylabel(f"Total Sales ({currency_symbol})")
-    plt.xticks(rotation=45)
+    if not monthly_sales.empty:
+        ax3.plot(monthly_sales["Month_Year"], monthly_sales["Converted_Sales"], color="#4f46e5", marker="o", linewidth=2.5, markersize=6)
+        ax3.fill_between(range(len(monthly_sales)), monthly_sales["Converted_Sales"], alpha=0.12, color="#6366f1")
+        ax3.set_xticks(range(len(monthly_sales)))
+        ax3.set_xticklabels(monthly_sales["Month_Year"], rotation=45, ha="right")
+    else:
+        ax3.text(0.5, 0.5, "No data available", ha="center", va="center")
+
+    ax3.set_ylabel(f"Revenue ({currency_symbol})")
+    ax3.set_xlabel("Month")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(axis="y", alpha=0.2)
     plt.tight_layout()
-    st.pyplot(fig3)
+    st.pyplot(fig3, use_container_width=True)
     plt.close(fig3)
-else:
-    st.warning("Order Date column is not available.")
 
 st.divider()
 
-# --- SECTION C: Raw Data ---
-st.subheader("📋 Filtered Raw Data")
+# ==========================================
+# FILTERED DATA TABLE
+# ==========================================
+st.markdown("### 📋 Transaction Details")
+st.caption(f"Showing {len(filtered_df):,} records based on selected filters.")
+
 display_df = filtered_df.copy()
 display_df = display_df.rename(columns={"Converted_Sales": f"Sales ({currency_symbol})"})
 display_df = display_df.drop(columns=["Sales"])
-st.dataframe(display_df, use_container_width=True)
+
+with st.container(border=True):
+    st.dataframe(display_df, use_container_width=True, height=450, hide_index=True)
