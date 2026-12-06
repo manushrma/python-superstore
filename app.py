@@ -20,7 +20,7 @@ st.markdown("""
 
 /* ===== GLOBAL ===== */
 .stApp {
-    background: #f5f7fc;
+    background: #f4f7fb !important; /* Light Blue/Gray Background */
     color: #1e293b;
     font-family: 'Inter', sans-serif !important;
 }
@@ -110,20 +110,19 @@ st.markdown("""
 
 /* Multiselect selected tags */
 [data-testid="stSidebar"] [data-baseweb="tag"] {
-    background: #eeedff !important;
-    border: 1px solid #dcd9ff !important;
+    background-color: #e0f2fe !important; /* Light Blue Background */
+    border: 1px solid #bae6fd !important;
     border-radius: 6px !important;
-    color: #4338ca !important;
 }
 
 [data-testid="stSidebar"] [data-baseweb="tag"] span,
 [data-testid="stSidebar"] [data-baseweb="tag"] div {
-    color: #4338ca !important;
+    color: #0369a1 !important; /* Dark Blue Text */
     font-weight: 600 !important;
 }
 
 [data-testid="stSidebar"] [data-baseweb="tag"] svg {
-    fill: #4338ca !important;
+    fill: #0369a1 !important; /* Dark Blue Cross Icon */
 }
 
 /* Slider */
